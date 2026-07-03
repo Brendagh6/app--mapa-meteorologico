@@ -1,79 +1,162 @@
 body {
-font-family: 'Segoe UI', Arial, sans-serif;
-background: linear-gradient(135deg, #5aa177 0%, #052e16 100%);
-color: #f8fafc;
-margin: 0;
-padding: 20px;
-display: flex;
-flex-direction: column;
-align-items: center;
-min-height: 90vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3a1f 0%, #052e16 100%);
+    color: #f8fafc;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 95vh;
 }
+
 header {
-text-align: center;
-margin-bottom: 30px;
+    text-align: center;
+    margin-bottom: 30px;
 }
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+    color: #4ade80;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+header p {
+    font-size: 0.9rem;
+    color: #a7f3d0;
+    margin: 0;
+}
+
 .search-container {
-margin-bottom: 20px;
+    margin-bottom: 25px;
+    display: flex;
+    gap: 10px;
 }
+
 input {
-padding: 10px 15px;
-border-radius: 6px;
-border: 1px solid #15803d;
-
-
-
-background: #166534;
-color: #fff;
-width: 250px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #16a34a;
+    background: #14532d;
+    color: #fff;
+    width: 280px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
 }
+
+input:focus {
+    border-color: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+}
+
 input::placeholder {
-color: #bbf7d0;
+    color: #86efac;
+    opacity: 0.7;
 }
+
 button {
-padding: 10px 20px;
-background: #4ade80;
-color: #14532d;
-border: none;
-border-radius: 6px;
-font-weight: bold;
-cursor: pointer;
-transition: background 0.3s;
+    padding: 12px 24px;
+    background: #4ade80;
+    color: #052e16;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
+
 button:hover {
-background: #22c55e;
+    background: #22c55e;
 }
+
+button:active {
+    transform: scale(0.98);
+}
+
 .weather-card {
-background: #16a34a;
-padding: 25px;
-border-radius: 12px;
-box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
-max-width: 480px;
-text-align: center;
-
-
-border: 1px solid #7fc99a;
-line-height: 1.6;
+    background: #166534;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    border: 1px solid #22c55e;
+    line-height: 1.6;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
 }
+
+.weather-card h3 {
+    margin-top: 0;
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+
 .description {
-font-size: 14px;
-background: #15803d;
-padding: 8px;
-border-radius: 6px;
+    font-size: 14px;
+    background: #14532d;
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 4px solid #4ade80;
+    text-align: left;
 }
+
 .geo-data {
-font-size: 13px;
-color: #bbf7d0;
+    font-size: 13px;
+    color: #bbf7d0;
+    margin: 12px 0;
 }
+
+.map-container {
+    margin: 15px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #22c55e;
+    background: #14532d;
+    height: 200px;
+}
+
+.weather-data {
+    text-align: left;
+    background: rgba(20, 83, 45, 0.5);
+    padding: 15px;
+    border-radius: 8px;
+}
+
 .weather-data h4 {
-margin: 5px 0;
-color: #bbf7d0;
-text-transform: uppercase;
-letter-spacing: 1px;
+    margin: 0 0 10px 0;
+    color: #4ade80;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(74, 222, 128, 0.2);
+    padding-bottom: 5px;
 }
+
+.weather-data p {
+    margin: 6px 0;
+    font-size: 0.95rem;
+}
+
 .success-footer {
-margin-top: 20px;
-font-size: 12px;
-color: #bbf7d0;
-font-weight: bold;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #86efac;
+    font-weight: bold;
+}
+
+.loading {
+    color: #a7f3d0;
+    font-style: italic;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
 }
